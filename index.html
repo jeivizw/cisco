@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4.1.12 LAB — Loops</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <div class="meta">
+    <h1>Loops</h1>
+    <div class="divider"></div>
+
+    <div class="commands">
+      <h3>Comandos disponíveis</h3>
+      <div class="cmd-row">
+        <span class="cmd-key">primeiro</span>
+        <span class="cmd-desc">Exibe o primeiro contato</span>
+      </div>
+      <div class="cmd-row">
+        <span class="cmd-key">ultimo</span>
+        <span class="cmd-desc">Exibe o último contato</span>
+      </div>
+      <div class="cmd-row">
+        <span class="cmd-key">todos</span>
+        <span class="cmd-desc">Exibe todos os contatos</span>
+      </div>
+      <div class="cmd-row">
+        <span class="cmd-key">novo</span>
+        <span class="cmd-desc">Adiciona um novo contato</span>
+      </div>
+      <div class="cmd-row">
+        <span class="cmd-key">sair</span>
+        <span class="cmd-desc">Encerra o programa</span>
+      </div>
+    </div>
+
+    <div class="loops-section">
+      <h3>Tipos de loop em uso</h3>
+      <div class="loop-pills">
+        <span class="pill" id="pill-while">while</span>
+        <span class="pill" id="pill-for">for…of</span>
+        <span class="pill" id="pill-forin">for…in</span>
+        <span class="pill" id="pill-break">break</span>
+        <span class="pill" id="pill-continue">continue</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="terminal">
+    <div class="term-titlebar">
+      <span class="term-label">lista-contatos.js</span>
+    </div>
+
+    <div class="term-output" id="output">
+      </div>
+
+    <div class="term-input-row">
+      <span class="term-prompt-sign">></span>
+      <input id="term-input" type="text" placeholder="digite um comando..." autocomplete="off" spellcheck="false">
+      <button class="term-send" onclick="handleSend()">Enter</button>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-header">
+      <h3>Código-fonte</h3>
+      <button class="code-toggle" id="code-btn" onclick="toggleCode()">Ver código</button>
+    </div>
+    <div class="code-block" id="code-block">
+      <pre><span class="cm">// Lista de contatos inicial</span>
+<span class="kw">let</span> contatos <span class="op">=</span> [
+  <span class="str">"Alice — (11) 99999-0001"</span>,
+  <span class="str">"Bob — (11) 99999-0002"</span>,
+  <span class="str">"Carol — (11) 99999-0003"</span>
+];
+
+<span class="kw">let</span> executando <span class="op">=</span> <span class="kw">true</span>;
+<span class="kw">let</span> esperandoNome <span class="op">=</span> <span class="kw">false</span>;
+
+<span class="cm">// Loop principal — while mantém o programa vivo</span>
+<span class="kw">while</span> (executando) {
+  <span class="kw">const</span> entrada <span class="op">=</span> <span class="fn">prompt</span>(<span class="str">"Comando (primeiro/ultimo/todos/novo/sair):"</span>);
+
+  <span class="kw">if</span> (entrada <span class="op">===</span> <span class="str">"sair"</span>) {
+    executando <span class="op">=</span> <span class="kw">false</span>;  <span class="cm">// equivalente a break</span>
+    <span class="kw">continue</span>;
+  }
+
+  <span class="kw">if</span> (entrada <span class="op">===</span> <span class="str">"primeiro"</span>) {
+    <span class="fn">console</span>.<span class="fn">log</span>(contatos[<span class="num">0</span>]);
+  }
+
+  <span class="kw">else if</span> (entrada <span class="op">===</span> <span class="str">"ultimo"</span>) {
+    <span class="fn">console</span>.<span class="fn">log</span>(contatos[contatos.length <span class="op">-</span> <span class="num">1</span>]);
+  }
+
+  <span class="cm">// for…of percorre todos os contatos</span>
+  <span class="kw">else if</span> (entrada <span class="op">===</span> <span class="str">"todos"</span>) {
+    <span class="kw">for</span> (<span class="kw">const</span> contato <span class="kw">of</span> contatos) {
+      <span class="fn">console</span>.<span class="fn">log</span>(contato);
+    }
+  }
+
+  <span class="kw">else if</span> (entrada <span class="op">===</span> <span class="str">"novo"</span>) {
+    <span class="kw">const</span> nome <span class="op">=</span> <span class="fn">prompt</span>(<span class="str">"Nome e telefone:"</span>);
+    contatos.<span class="fn">push</span>(nome);
+  }
+}</pre>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ── ESTADO ─────────────────────────────────────────
+  let contatos = [
+    "Alice — (11) 99999-0001",
+    "Bob   — (11) 99999-0002",
+    "Carol — (11) 99999-0003"
+  ];
+  let executando = true;
+  let esperandoNome = false;
+  const output = document.getElementById("output");
+  const input  = document.getElementById("term-input");
+
+  // ── INDICADORES VISUAIS (PILLS) ────────────────────
+  const pills = {
+    while:    document.getElementById("pill-while"),
+    for:      document.getElementById("pill-for"),
+    forin:    document.getElementById("pill-forin"),
+    break:    document.getElementById("pill-break"),
+    continue: document.getElementById("pill-continue"),
+  };
+
+  function flashPill(key) {
+    pills[key].classList.add("active");
+    setTimeout(() => pills[key].classList.remove("active"), 1200);
+  }
+
+  // ── FUNÇÕES DE IMPRESSÃO ───────────────────────────
+  function print(text, cls = "info") {
+    const span = document.createElement("span");
+    span.className = "line " + cls;
+    span.textContent = text;
+    output.appendChild(span);
+    output.scrollTop = output.scrollHeight;
+  }
+
+  function blank() {
+    const s = document.createElement("span");
+    s.className = "line blank";
+    output.appendChild(s);
+  }
+
+  // ── INICIALIZAÇÃO ──────────────────────────────────
+  function boot() {
+    print("===============================", "muted");
+    print("   LISTA DE CONTATOS — V1.0    ", "info");
+    print("===============================", "muted");
+    blank();
+    print("Comandos: primeiro · ultimo · todos · novo · sair", "muted");
+    blank();
+    flashPill("while");
+  }
+
+  // ── PROCESSADOR DE COMANDOS ────────────────────────
+  function handleSend() {
+    const val = input.value.trim();
+    if (!val) return;
+
+    if (!executando) {
+      print("PROGRAMA ENCERRADO. RECARREGUE A PÁGINA.", "muted");
+      input.value = "";
+      return;
+    }
+
+    print("> " + val, "cmd-echo");
+
+    // Adicionando um novo contato
+    if (esperandoNome) {
+      if (val === "") {
+        print("[ERRO] Nome inválido.", "err");
+      } else {
+        contatos.push(val);
+        print("[OK] Contato adicionado: " + val, "success");
+        flashPill("for");
+      }
+      esperandoNome = false;
+      blank();
+      input.value = "";
+      return;
+    }
+
+    // Comandos principais
+    flashPill("while");
+
+    switch (val.toLowerCase()) {
+
+      case "primeiro":
+        if (contatos.length === 0) {
+          print("Lista vazia.", "warn");
+        } else {
+          print("[0] " + contatos[0], "info");
+        }
+        break;
+
+      case "ultimo":
+        if (contatos.length === 0) {
+          print("Lista vazia.", "warn");
+        } else {
+          print("[" + (contatos.length - 1) + "] " + contatos[contatos.length - 1], "info");
+        }
+        break;
+
+      case "todos":
+        if (contatos.length === 0) {
+          print("Lista vazia.", "warn");
+        } else {
+          print("— " + contatos.length + " contato(s) —", "muted");
+          let i = 0;
+          for (const c of contatos) {
+            print("[" + i + "] " + c, "info");
+            i++;
+          }
+          flashPill("for");
+          flashPill("forin");
+        }
+        break;
+
+      case "novo":
+        print("Digite o nome e telefone do novo contato:", "warn");
+        esperandoNome = true;
+        input.value = "";
+        input.placeholder = "ex: Diana — (11) 99999-0004";
+        return;
+
+      case "sair":
+        flashPill("break");
+        blank();
+        print("Encerrando programa...", "muted");
+        print("[SISTEMA OFFLINE]", "info");
+        executando = false;
+        input.disabled = true;
+        input.placeholder = "programa encerrado";
+        input.value = "";
+        return;
+
+      default:
+        flashPill("continue");
+        print("COMANDO DESCONHECIDO: \"" + val + "\"", "err");
+        print("Tente: primeiro, ultimo, todos, novo, sair", "muted");
+    }
+
+    blank();
+    input.value = "";
+    input.placeholder = "digite um comando...";
+  }
+
+  // ── ENTER KEY ──────────────────────────────────────
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") handleSend();
+  });
+
+  // ── ALTERNAR CÓDIGO ────────────────────────────────
+  function toggleCode() {
+    const block = document.getElementById("code-block");
+    const btn   = document.getElementById("code-btn");
+    block.classList.toggle("open");
+    btn.textContent = block.classList.contains("open") ? "OCULTAR CÓDIGO" : "VER CÓDIGO";
+  }
+
+  // ── INICIAR ────────────────────────────────────────
+  boot();
+  input.focus();
+</script>
+</body>
+</html>
